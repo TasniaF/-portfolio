@@ -8,38 +8,105 @@
 </head><body>
 <header class="topbar"><a class="brand" href="index.html">Fairooz Farzana Tasnia</a><nav><a href="https://www.linkedin.com/in/fairoozfarzana/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://www.behance.net/fairoozfarzana" aria-label="Behance"><i class="fa-brands fa-behance"></i></a><a href="https://github.com/TasniaF" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="mailto:tasniaf@berea.edu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></nav></header>
 <main>
-<h1>Resume</h1>
-<p>C++, Python, Java, HTML and CSS.</p><p><a href="resume.pdf">Open my resume</a></p>
-<p><a href="index.html">← Back home</a></p>
+<div class="box">
+  <div class="tools">
+    <button id="out">−</button><button id="in">+</button><button id="fit">Fit</button>
+    <a href="resume.pdf" download>Download</a><button id="open">Feedback</button>
+  </div>
+  <div id="panel" hidden>
+    <p>Spotted something I could do better? Leave a note if you like. Only you and I can see it.</p>
+    <textarea id="text" placeholder="Your note"></textarea>
+    <button id="save">Send</button> <span id="status"></span>
+    <ul id="list"></ul>
+  </div>
+  <iframe id="page" src="resume-full.html" title="My resume"></iframe>
+</div>
 </main>
+<style>
+  main{max-width:none!important; margin:0 80px 0 190px!important; padding:0!important}
+  .box{width:470px; max-width:100%; box-sizing:border-box; margin:auto; background:rgba(255,255,255,.1); border-radius:14px; padding:12px; resize:horizontal; overflow:auto}  .tools{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+  .box button, .box a{font-size:14px; line-height:1.6; padding:2px 12px; border-radius:20px; border:0; background:#fff; color:#111; cursor:pointer; text-decoration:none}
+  #page{display:block; width:100%; height:calc(100vh - 170px); min-height:400px; border:0; border-radius:8px; background:#fff}
+  #panel{font-size:14px; margin-bottom:8px; max-height:40vh; overflow:auto}
+  #panel p{margin:0 0 6px}
+  #text{box-sizing:border-box; width:100%; height:70px; border-radius:10px; padding:8px}
+  #list{white-space:pre-wrap; padding-left:18px; margin:6px 0}
+  @media(max-width:700px){main{margin:0 12px!important}}
+  .box{display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; gap:0 10px; width:540px}
+  .tools{grid-column:1; grid-row:1 / span 2; flex-direction:column; flex-wrap:nowrap; align-self:start; margin:0}
+  .tools button, .tools a{text-align:center}
+  #panel{grid-column:2; grid-row:1}
+  #page{grid-column:2; grid-row:2; height:calc(100vh - 130px)}
+</style>
 <script>
-// Scroll order of the pages. Move names around to change it.
-const order = ["index", "about", "experiences", "projects", "design", "research",
-  "presentations", "leadership", "awards", "extramurals", "resume"];
-const here = location.pathname.split("/").pop().replace(".html", "") || "index";
-const at = order.indexOf(here);
-let last = Date.now(), ready = false, startY = 0;
+(()=>{
+  const $ = id => document.getElementById(id);
+  const frame = $("page");
+  let fit = 1, zoom = 1;
+  const inner = () => frame.contentDocument && frame.contentDocument.body;
+  const apply = () => { if (inner()) inner().style.zoom = fit * zoom; };
+  const fitPage = () => {
+    const b = inner();
+    if (!b || !b.children.length) return;
+    Object.assign(b.style, {zoom: 1, width: "800px", maxWidth: "none", boxSizing: "border-box"});
+    fit = Math.min(frame.clientWidth / 800, frame.clientHeight / (b.offsetHeight + 4));
+    zoom = 1;
+    apply();
+  };
+  new ResizeObserver(fitPage).observe(frame);
+  addEventListener("load", fitPage);
+  addEventListener("resize", fitPage);
+  $("in").onclick = () => { zoom = Math.min(4, zoom + .25); apply(); };
+  $("out").onclick = () => { zoom = Math.max(.5, zoom - .25); apply(); };
+  $("fit").onclick = fitPage;
+  $("open").onclick = () => { $("panel").hidden = !$("panel").hidden; fitPage(); };
 
-function go(step) {
-  const next = order[at + step];
-  if (at < 0 || !next) return;
-  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 5;
-  if ((step > 0 && atBottom) || (step < 0 && scrollY <= 0)) {
-    ready = false;
-    location.href = next + ".html";
-  }
-}
-addEventListener("wheel", e => {
-  const now = Date.now();
-  if (now - last > 300) ready = true; // wait for the previous scroll to stop
-  last = now;
-  if (ready && Math.abs(e.deltaY) > 20 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) go(Math.sign(e.deltaY));
-}, { passive: true });
-addEventListener("touchstart", e => startY = e.touches[0].clientY, { passive: true });
-addEventListener("touchend", e => {
-  const move = startY - e.changedTouches[0].clientY;
-  if (Math.abs(move) > 60) go(Math.sign(move));
-});
+  ["wheel","touchstart","touchend"].forEach(t =>
+    $("panel").addEventListener(t, e => e.stopPropagation(), {passive: true}));
+
+  let notes = [];
+  try { notes = JSON.parse(localStorage.getItem("resumeNotes")) || []; } catch (e) {}
+    const draw = () => {
+    $("list").textContent = "";
+    notes.forEach((n, i) => {
+      const li = document.createElement("li");
+      const del = document.createElement("button");
+      li.textContent = n + " ";
+      del.textContent = "Delete";
+      del.onclick = () => {
+        notes.splice(i, 1);
+        localStorage.setItem("resumeNotes", JSON.stringify(notes));
+        draw();
+      };
+      li.appendChild(del);
+      $("list").appendChild(li);
+    });
+  };
+  $("save").onclick = async () => {
+    const t = $("text").value.trim();
+    if (!t) return;
+    $("save").disabled = true;
+    $("status").textContent = "Sending…";
+    try {
+      const res = await fetch("https://formspree.io/f/mrpkrbra", {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({comment: t})
+      });
+      if (!res.ok) throw new Error();
+      notes.push(t);
+      localStorage.setItem("resumeNotes", JSON.stringify(notes));
+      $("text").value = "";
+      $("status").textContent = "Sent, thank you.";
+      draw();
+    } catch (e) {
+      $("status").textContent = "That didn’t send. Please try again.";
+    }
+    $("save").disabled = false;
+  };
+  draw();
+})();
+addEventListener("wheel", e => { if (e.deltaY < -50 && scrollY <= 0) location.href = "extramurals.html"; });
 </script>
 <script src="menu.js"></script>
 </body></html>

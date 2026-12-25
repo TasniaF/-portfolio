@@ -7,3 +7,11 @@ nav{display:flex;gap:18px;font-size:24px;line-height:1}
 main{max-width:720px;margin:auto;padding:48px 24px}
 h1{font-size:56px}
 img{max-width:100%;height:auto;border-radius:14px}
+body{background:#000}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url("images/Background.jpg") center / cover;
+}
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:up .7s cubic-bezier(.22,1,.36,1)}
+@keyframes up{from{transform:translateY(60px); opacity:0}}

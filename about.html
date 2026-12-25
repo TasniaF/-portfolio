@@ -8,14 +8,54 @@
 </head><body>
 <header class="topbar"><a class="brand" href="index.html">Fairooz Farzana Tasnia</a><nav><a href="https://www.linkedin.com/in/fairoozfarzana/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://www.behance.net/fairoozfarzana" aria-label="Behance"><i class="fa-brands fa-behance"></i></a><a href="https://github.com/TasniaF" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="mailto:tasniaf@berea.edu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></nav></header>
 <main>
-<h1>Intro</h1>
-<p>Computer and Information Science student at Berea College, graduating May 2028.</p><p>I work at the meeting point of design, technology and memory.</p>
+<style>
+  .skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; margin:28px 0}
+  .flip{height:150px; perspective:800px}
+  .inner{position:relative; height:100%; transform-style:preserve-3d; transition:transform .6s}
+  .flip:hover .inner, .flip:focus .inner{transform:rotateY(180deg)}
+  .face{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:12px; border-radius:14px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.1); backface-visibility:hidden}
+  .front{font-size:22px; font-weight:600}
+  .back{transform:rotateY(180deg); background:#fff; color:#111; font-size:14px; line-height:1.5}
+  main{max-width:780px; padding-top:200; padding-bottom:16px}
+  main h1{font-size:36px; margin:0 0 6px}
+  main p{font-size:15px; line-height:2; margin:8px 0}
+  .skills{grid-template-columns:repeat(4,1fr); margin:14px 0}
+  .flip{height:90px}
+  .front{font-size:18px}
+  .back{font-size:12px; line-height:1.35}
+  @media(max-width:700px){.skills{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<h1>Hello, let me give you a tour to my portfolio.</h1>
+<p>I build, explore, and design at the intersection of technology and people.</p>
+<p>I'm a Computer and Information Science student interested in software engineering, product development, and human-computer interaction.</p>
+<p>My work moves between code, research, visual design, and community. I'm curious about how we can make technology more useful, accessible, and human.</p>
+
+<div class="skills">
+  <div class="flip" tabindex="0"><div class="inner">
+    <div class="face front">Software</div>
+    <div class="face back">Python, C++, Java, HTML, CSS, Git</div>
+  </div></div>
+  <div class="flip" tabindex="0"><div class="inner">
+    <div class="face front">Product</div>
+    <div class="face back">User needs, product insights, prototyping, Trello</div>
+  </div></div>
+  <div class="flip" tabindex="0"><div class="inner">
+    <div class="face front">HCI</div>
+    <div class="face back">Interviews, ethnographic observation, participatory design</div>
+  </div></div>
+  <div class="flip" tabindex="0"><div class="inner">
+    <div class="face front">Design</div>
+    <div class="face back">Adobe Illustrator, 3D printing, ceramics</div>
+  </div></div>
+</div>
+
 <p><a href="index.html">← Back home</a></p>
 </main>
 <script>
 // Scroll order of the pages. Move names around to change it.
 const order = ["index", "about", "experiences", "projects", "design", "research",
-  "presentations", "leadership", "awards", "extramurals", "resume"];
+  "presentations", "leadership", "recognition", "extramurals", "resume"];
 const here = location.pathname.split("/").pop().replace(".html", "") || "index";
 const at = order.indexOf(here);
 let last = Date.now(), ready = false, startY = 0;

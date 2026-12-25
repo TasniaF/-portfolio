@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>main</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    body{max-width:50em; padding:30px; font-family:"Latin Modern Roman",Georgia,serif; font-size:14px; line-height:1.35}
+    .center{text-align:center}
+    .center strong{font-size:2em}
+    h1{font-size:1.2em; font-variant:small-caps; font-weight:normal; border-bottom:1px solid; margin:12px 0 4px}
+    body > ul{list-style:none; padding-left:8px; margin:0}
+    ul{margin:2px 0}
+    p{margin:0}
+    table{display:table; width:100%; margin:4px 0 0}
+    tbody{border:0}
+  </style>
+</head>
+<body>
+<div class="center">
+<p><strong><span class="smallcaps">Fairooz Farzana
+Tasnia</span></strong><br />
+<a href="mailto:tasniaf@berea.edu"><u>tasniaf@berea.edu</u></a>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">|</mo><annotation encoding="application/x-tex">|</annotation></semantics></math>
+<a
+href="https://linkedin.com/in/fairoozfarzana"><u>linkedin.com/in/fairoozfarzana</u></a>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">|</mo><annotation encoding="application/x-tex">|</annotation></semantics></math>
+<a href="https://github.com/TasniaF"><u>github.com/TasniaF</u></a></p>
+</div>
+<h1 id="education">Education</h1>
+<ul>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Berea College</strong></td>
+<td style="text-align: right;">Berea, KY</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Bachelor of Arts in Computer and
+Information Science; GPA: 3.6 (Dean’s List)</em></td>
+<td style="text-align: right;"><em>Graduation: May 2028</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span><strong>Relevant Coursework:</strong> Software Design &amp;
+Implementation, Data Structures, Scalable Algorithms, Discrete Math,
+Computing Animation, Electronics and Electricity </span></p></li>
+</ul></li>
+</ul>
+<h1 id="experience">Experience</h1>
+<ul>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Research Assistant – HCI &amp;
+User Design</strong></td>
+<td style="text-align: right;">May 2026 – Present</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Family Memory Museum</em></td>
+<td style="text-align: right;"><em>Berea, KY</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span>Translated 278 ambiguous user needs into 5 major product
+insights through an NSF SEU-funded HCI project on intergenerational
+memory-sharing technologies </span></p></li>
+<li><p><span>Prototyped 2 accessible physical-digital systems using
+Arduino within a week, delivering user-centered designs for older adults
+and modular customization for advanced users </span></p></li>
+<li><p><span>Investigated user pain points through 5-part qualitative
+research with 20 interviews, 10 ethnographic observations, and 20
+participatory designs </span></p></li>
+<li><p><span>Directed narrative-driven product experiences by
+integrating 40 photos, 20 audio clips, and personal stories into
+interactive memory-sharing prototypes </span></p></li>
+</ul></li>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Teaching Assistant – Design and 3D
+Printing</strong></td>
+<td style="text-align: right;">Aug. 2025 – May 2026</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>CS Makerspace of Berea
+College</em></td>
+<td style="text-align: right;"><em>Berea, KY</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span>Supported 150+ students in completing fabrication projects
+by optimizing equipment setup, troubleshooting issues, and streamlining
+makerspace workflows </span></p></li>
+<li><p><span>Showcased projects at 2 external fairs and revamped
+promotions, boosting campus visibility and raising workshop turnout by
+40% </span></p></li>
+<li><p><span>Improved access and daily usability 2x by organizing
+sewing, vinyl, and soldering stations and creating an inventory
+</span></p></li>
+</ul></li>
+</ul>
+<h1 id="projects">Projects</h1>
+<ul>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Smart Item Finder</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">|</mo><annotation encoding="application/x-tex">|</annotation></semantics></math>
+<em>Arduino, C++, GPS, Bluetooth, DipTrace</em></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span>Designed and prototyped a low-cost item-finding device to
+help users locate misplaced everyday belongings without relying solely
+on smartphones </span></p></li>
+<li><p><span>Integrated GPS, Bluetooth, RGB LED, buzzer, and vibration
+motor to provide visual, audio, and tactile feedback </span></p></li>
+<li><p><span>Developed Arduino C++ functionality for location tracking,
+Bluetooth communication, and SD card data logging </span></p></li>
+<li><p><span>Designed circuit schematics in DipTrace and tested hardware
+components to troubleshoot connectivity and feedback reliability
+</span></p></li>
+</ul></li>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Amigazon Shopping App</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">|</mo><annotation encoding="application/x-tex">|</annotation></semantics></math>
+<em>Python, Tkinter, Matplotlib, OOP</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo stretchy="false" form="prefix">|</mo><annotation encoding="application/x-tex">|</annotation></semantics></math>
+<a
+href="https://github.com/Berea-College-CSC-226/p01-final-project-fairooz-rafael"><u>github.com/TasniaF/amigazon_app</u></a></td>
+<td style="text-align: right;">UX Testing: 100+ users</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span>Architected a 3-role desktop application in object-oriented
+Python, separating customer workflows and administrative controls within
+a single event-driven GUI </span></p></li>
+<li><p><span>Synchronized 4 data components (product listings, cart,
+inventory, earnings), achieving 100% data consistency across 50
+simulated transaction test cases </span></p></li>
+<li><p><span>Reduced financial calculation time by 87.5% (4 minutes to
+30 seconds per test scenario) by automating percentage-based expense
+allocation and generating Matplotlib pie charts </span></p></li>
+</ul></li>
+</ul>
+<h1 id="leadership-and-involvement">Leadership and Involvement</h1>
+<ul>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Treasurer</strong></td>
+<td style="text-align: right;">May 2026 – Present</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>National Society of Black
+Engineers</em></td>
+<td style="text-align: right;"><em>Berea, KY</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span>Track income and expenses in Excel to coordinate budget
+allocation for 12+ chapter events with 150+ participants
+</span></p></li>
+<li><p><span>Increased alumni fundraising by 46% through stakeholder
+engagement and targeted outreach </span></p></li>
+<li><p><span>Coordinated 4 cross-functional budgeting and event
+initiatives using Trello, reducing planning time by 50% </span></p></li>
+</ul></li>
+<li><table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Social Media Head</strong></td>
+<td style="text-align: right;">May 2026 – Present</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Girls Who Code</em></td>
+<td style="text-align: right;"><em>Berea, KY</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><span>Initiated social media campaigns for 15+ events, increasing
+student reach by 60% </span></p></li>
+<li><p><span>Produced and managed 30+ digital content pieces, supporting
+a 20% increase in social media engagement </span></p></li>
+<li><p><span>Analyzed 7+ event campaigns and refined content strategy
+from engagement metrics, increasing follower growth by 86%
+</span></p></li>
+</ul></li>
+</ul>
+<h1 id="technical-skills">Technical Skills</h1>
+<div class="itemize">
+<p><span> <strong>Languages</strong><span>: C++, Python, Java, HTML,
+CSS</span><br />
+<strong>Frameworks/Libraries</strong><span>: Tkinter,
+Matplotlib</span><br />
+<strong>Tools</strong><span>: Git, GitHub, Linux (Ubuntu), PyCharm, VS,
+Excel, Adobe Illustrator, Arduino, DipTrace</span><br />
+<strong>Additional</strong><span>: Quadrilingual, ceramics apprentice,
+Berea Patron, former graphic designer</span> </span></p>
+</div>
+</body>
+</html>

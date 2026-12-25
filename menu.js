@@ -1,6 +1,6 @@
 const menu = [["about","Intro"],["experiences","Experiences"],["projects","Projects"],["design","Design"],
   ["research","Research"],["presentations","Presentations"],["leadership","Leadership"],
-  ["awards","Awards & Impact"],["extramurals","Extramurals"],["resume","Resume"]];
+  ["recognition","Recognition"],["extramurals","Extramurals"],["resume","Resume"]];
 const current = location.pathname.split("/").pop().replace(".html", "");
 const side = document.createElement("aside");
 side.id = "side";

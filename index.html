@@ -43,6 +43,14 @@ h1,h2,h3,.brand,.card b,#count{font-family:"Cormorant Garamond",serif;font-weigh
 #count{font-size:36px}
 #count::after{content:"%"}
 #me{position:absolute; left:0; top:-100; height:550px; transform-origin:0 0; pointer-events:none}
+html,body{background:#000}
+header{height:100vh; height:100dvh}
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:up .7s cubic-bezier(.22,1,.36,1)}
+@keyframes up{from{transform:translateY(60px); opacity:0}}
+@media(max-width:700px){
+  #me{height:820px; mask-image:linear-gradient(black 68%, transparent 84%)}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head><body>
@@ -63,12 +71,12 @@ const items=[
 ["Leadership","leadership","NSBE Treasurer, Girls Who Code Social Media Head"],
 ["Extramurals","extramurals","Ceramics apprentice, quadrilingual"],
 ["Presentations","presentations","Coming soon"],
-["Recognition","awards","Dean's List, 150+ students supported"]
+["Recognition","recognition","Dean's List, 150+ students supported"]
 ];
 const colors=["#2b47c9","#0f7a6c","#7a3fa0","#b83b5e","#1d6f9f","#3b3f8f","#8a5a12","#22633c"];
 const shapes=["50%","50% 50% 8px 8px","8px 50%","40% 60% 55% 45%"];
 const hero=document.getElementById("hero"),stage=document.getElementById("stage"),ring=document.getElementById("ring");
-const pics={about:"intro.jpg",experiences:"experience.png",projects:"projects.png",design:"design.png",research:"research.png",resume:"resume.png",leadership:"leadership.png",extramurals:"extramurals.png",presentations:"presentation.jpg",awards:"awards.jpg"};
+const pics={about:"intro.jpg",experiences:"experience.png",projects:"projects.png",design:"design.png",research:"research.png",resume:"resume.png",leadership:"leadership.png",extramurals:"extramurals.png",presentations:"presentation.jpg",recognition:"awards.jpg"};
 const cards=Array.from({length:16},(_,i)=>{const [t,id,info]=items[i%10],a=document.createElement("a");a.className="card photo";a.href=id+".html";a.innerHTML="<b>"+t+"</b><span>"+info+"</span>";a.style.background=`linear-gradient(transparent 45%,rgba(0,0,0,.75)), url("images/${pics[id]}") center / cover, ${colors[i%8]}`;if(i>9)a.tabIndex=-1;a.draggable=false;ring.appendChild(a);return a});
 const me=document.getElementById("me");ring.appendChild(me);
 const mix=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t)),DEAL=.3;
@@ -103,7 +111,7 @@ requestAnimationFrame(frame);
 </script><script>
 // Scroll order of the pages. Move names around to change it.
 const order = ["index", "about", "experiences", "projects", "design", "research",
-  "presentations", "leadership", "recognition", "extramurals", "resume"];
+  "presentations", "leadership", "awards", "extramurals", "resume"];
 const here = location.pathname.split("/").pop().replace(".html", "") || "index";
 const at = order.indexOf(here);
 let last = Date.now(), ready = false, startY = 0;
