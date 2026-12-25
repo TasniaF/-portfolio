@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fairooz Farzana Tasnia | Portfolio</title>
+<meta name="claude:search" content="Portfolio of Fairooz Farzana Tasnia, a computer science student working in HCI and design. A spinning 3D ring of work cards opens the page, followed by projects, roles and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#fbfbfd;--ink:#181a2e;--blue:#2b47c9;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121326;--ink:#eef0ff;--blue:#93a5ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121326;--ink:#eef0ff;--blue:#93a5ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:var(--blue)}h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+header{position:relative;height:92vh;min-height:520px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.brand{position:absolute;z-index:5;top:20px;left:24px;font-size:clamp(36px,8vw,88px);transition:font-size .9s cubic-bezier(.5,0,.15,1);max-width:90%}
+.done .brand{font-size:22px}
+nav{position:absolute;z-index:5;right:24px;top:62px;display:flex;gap:18px;opacity:0;transition:opacity .6s}
+h1{position:absolute;z-index:5;left:24px;right:24px;bottom:28px;margin:0;font-size:clamp(28px,4.5vw,52px);max-width:17ch;opacity:0;transition:opacity .8s}
+.done nav,.done h1{opacity:1}
+#stage{position:absolute;inset:0;transform-style:flat}#ring{position:absolute;left:50%;top:48%;transform-style:preserve-3d}
+.card{position:absolute;width:270px;height:480px;margin:-240px 0 0 -135px;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;overflow:hidden}
+.card::before{content:"";position:absolute;width:210px;height:210px;left:30px;top:48px;background:rgba(255,255,255,.22);border-radius:var(--shape)}
+.card b{font:700 36px/1.05 "Bricolage Grotesque",sans-serif}
+#count{position:absolute;right:24px;bottom:16px;font:700 72px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;z-index:5}
+#skip{position:absolute;left:24px;bottom:28px;z-index:6;font:inherit;padding:8px 18px;border-radius:30px;border:1px solid;background:var(--bg);color:var(--ink)}
+.done #count,.done #skip{display:none}
+main{max-width:760px;margin:auto;padding:48px 24px}h2{font-size:34px;margin:56px 0 12px}h3{margin:30px 0 4px;font-size:22px}p{margin:4px 0}
+header{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url("images/Background.jpg") center / cover no-repeat;color:#fff}
+header nav a{color:#fff}
+.card b{font-size:30px}
+.card span{font-size:21px;line-height:1.35;margin-top:10px}
+.card.photo::before{display:none}
+.done #me{opacity:1}
+h1{font-size:clamp(16px,2vw,24px);max-width:16ch;bottom:20px}
+header{height:100vh}
+.brand{transition:font-size 1.2s ease-in-out}
+.loaded .brand{font-size:36px}
+#rest span{opacity:0;transition:opacity .5s ease}
+.loaded #rest span{opacity:1}
+h1,h2,h3,.brand,.card b,#count{font-family:"Cormorant Garamond",serif;font-weight:600}
+.topbar{position:absolute;z-index:5;top:20px;left:24px;right:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.topbar .brand,.topbar nav{position:static}
+.topbar nav{font-size:24px;line-height:1}
+#count{font-size:36px}
+#count::after{content:"%"}
+#me{position:absolute; left:0; top:-100; height:550px; transform-origin:0 0; pointer-events:none}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head><body>
+<header id="hero">
+<div class="topbar"><div class="brand">Fairooz<span id="rest"></span></div><nav><a href="https://www.linkedin.com/in/fairoozfarzana/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://github.com/TasniaF" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://www.behance.net/fairoozfarzana" aria-label="Behance"><i class="fa-brands fa-behance"></i></a><a href="mailto:tasniaf@berea.edu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></nav></div>
+<div id="stage"><div id="ring"></div></div>
+<img id="me" src="images/me.png" alt="Fairooz standing">
+<div id="count" aria-hidden="true">0</div><button id="skip">Skip intro</button>
+</header>
+<script>
+const items=[
+["Intro","about","CIS student at Berea College, class of 2028"],
+["Experiences","experiences","HCI research assistant and makerspace TA"],
+["Projects","projects","Amigazon shopping app in Python"],
+["Design","design","3D printing, Illustrator and ceramics"],
+["Research","research","How generations share memories"],
+["Resume","resume","C++, Python, Java, HTML, CSS"],
+["Leadership","leadership","NSBE Treasurer, Girls Who Code Social Media Head"],
+["Extramurals","extramurals","Ceramics apprentice, quadrilingual"],
+["Presentations","presentations","Coming soon"],
+["Recognition","awards","Dean's List, 150+ students supported"]
+];
+const colors=["#2b47c9","#0f7a6c","#7a3fa0","#b83b5e","#1d6f9f","#3b3f8f","#8a5a12","#22633c"];
+const shapes=["50%","50% 50% 8px 8px","8px 50%","40% 60% 55% 45%"];
+const hero=document.getElementById("hero"),stage=document.getElementById("stage"),ring=document.getElementById("ring");
+const pics={about:"intro.jpg",experiences:"experience.png",projects:"projects.png",design:"design.png",research:"research.png",resume:"resume.png",leadership:"leadership.png",extramurals:"extramurals.png",presentations:"presentation.jpg",awards:"awards.jpg"};
+const cards=Array.from({length:16},(_,i)=>{const [t,id,info]=items[i%10],a=document.createElement("a");a.className="card photo";a.href=id+".html";a.innerHTML="<b>"+t+"</b><span>"+info+"</span>";a.style.background=`linear-gradient(transparent 45%,rgba(0,0,0,.75)), url("images/${pics[id]}") center / cover, ${colors[i%8]}`;if(i>9)a.tabIndex=-1;a.draggable=false;ring.appendChild(a);return a});
+const me=document.getElementById("me");ring.appendChild(me);
+const mix=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t)),DEAL=.3;
+function reelScene(e){return{radius:mix(460,1800,e),p:mix(1000,450,e),tilt:-22*(1-e),roll:-20*(1-e),scale:mix(.52,1.9,e*e)}}
+function reelPose(angle,formation,s){const around=((angle+180)%360+360)%360,order=around/360,t=clamp((formation-order*(1-DEAL))/DEAL),d=1-(1-t)**3,placed=-180+around*d,r=placed*Math.PI/180,rad=s.radius-(1-d)*order*24;return{x:-Math.sin(r)*rad,z:-Math.cos(r)*rad,yaw:placed,appear:Math.min(1,t*2.5)}}
+let angle=0,target=0,start=performance.now(),skipped=matchMedia("(prefers-reduced-motion: reduce)").matches,still=skipped,drag=null,moved=0;
+const skip=()=>{skipped=true};
+[..." Farzana Tasnia"].forEach((letter,i)=>{const span=document.createElement("span");span.textContent=letter;span.style.transitionDelay=(1+i*.08)+"s";document.getElementById("rest").appendChild(span)});
+document.getElementById("skip").onclick=skip;
+addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Tab")skip()});
+hero.addEventListener("pointerdown",e=>{drag=e.clientX;moved=0});
+addEventListener("pointermove",e=>{if(drag===null)return;const d=e.clientX-drag;drag=e.clientX;moved+=Math.abs(d);target+=d*.15});
+addEventListener("pointerup",()=>drag=null);addEventListener("pointercancel",()=>drag=null);
+hero.addEventListener("click",e=>{if(moved>6)e.preventDefault()},true);
+hero.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();target+=e.deltaX*.08}},{passive:false});
+function frame(now){
+const sec=(now-start)/1000,f=skipped?1:clamp(sec/2.6),u=skipped?1:clamp((sec-2.6)/1.9),e=u<.5?4*u*u*u:1-(-2*u+2)**3/2,s=reelScene(e);
+if(!still&&drag===null&&!ring.matches(":hover"))target+=.08;
+me.style.transform=`rotateX(${22*(1-e)}deg) rotateZ(${20*(1-e)}deg) translate(-55%,-45%)`;
+angle+=(target-angle)*.1;
+const k=Math.max(.55,Math.min(1.3,innerWidth/1200));
+stage.style.perspective=s.p+"px";stage.style.scale=k;
+ring.style.transform=`rotateZ(${s.roll}deg) rotateX(${s.tilt}deg)`;
+cards.forEach((c,i)=>{const p=reelPose(i*22.5+angle,f,s),flip=Math.cos(p.yaw*Math.PI/180)<0?180:0;
+c.style.transform=`translate3d(${p.x}px,0,${p.z}px) rotateY(${p.yaw+flip}deg) scale(${s.scale})`;
+const hide=p.z>s.p*.6;c.style.visibility=hide||!p.appear?"hidden":"visible";c.style.opacity=p.appear});
+document.getElementById("count").textContent=Math.round(f*100);
+if(f===1)document.body.classList.add("loaded");
+if(skipped||sec>3.65)document.body.classList.add("done");
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script><script>
+// Scroll order of the pages. Move names around to change it.
+const order = ["index", "about", "experiences", "projects", "design", "research",
+  "presentations", "leadership", "recognition", "extramurals", "resume"];
+const here = location.pathname.split("/").pop().replace(".html", "") || "index";
+const at = order.indexOf(here);
+let last = Date.now(), ready = false, startY = 0;
+
+function go(step) {
+  const next = order[at + step];
+  if (at < 0 || !next) return;
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 5;
+  if ((step > 0 && atBottom) || (step < 0 && scrollY <= 0)) {
+    ready = false;
+    location.href = next + ".html";
+  }
+}
+addEventListener("wheel", e => {
+  const now = Date.now();
+  if (now - last > 300) ready = true; // wait for the previous scroll to stop
+  last = now;
+  if (ready && Math.abs(e.deltaY) > 20 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) go(Math.sign(e.deltaY));
+}, { passive: true });
+addEventListener("touchstart", e => startY = e.touches[0].clientY, { passive: true });
+addEventListener("touchend", e => {
+  const move = startY - e.changedTouches[0].clientY;
+  if (Math.abs(move) > 60) go(Math.sign(move));
+});
+</script>
+</body></html>

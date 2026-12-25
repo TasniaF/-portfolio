@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Fairooz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="page.css">
+</head><body>
+<header class="topbar"><a class="brand" href="index.html">Fairooz Farzana Tasnia</a><nav><a href="https://www.linkedin.com/in/fairoozfarzana/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="https://www.behance.net/fairoozfarzana" aria-label="Behance"><i class="fa-brands fa-behance"></i></a><a href="https://github.com/TasniaF" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="mailto:tasniaf@berea.edu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></nav></header>
+<main>
+<h1>Resume</h1>
+<p>C++, Python, Java, HTML and CSS.</p><p><a href="resume.pdf">Open my resume</a></p>
+<p><a href="index.html">← Back home</a></p>
+</main>
+<script>
+// Scroll order of the pages. Move names around to change it.
+const order = ["index", "about", "experiences", "projects", "design", "research",
+  "presentations", "leadership", "awards", "extramurals", "resume"];
+const here = location.pathname.split("/").pop().replace(".html", "") || "index";
+const at = order.indexOf(here);
+let last = Date.now(), ready = false, startY = 0;
+
+function go(step) {
+  const next = order[at + step];
+  if (at < 0 || !next) return;
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 5;
+  if ((step > 0 && atBottom) || (step < 0 && scrollY <= 0)) {
+    ready = false;
+    location.href = next + ".html";
+  }
+}
+addEventListener("wheel", e => {
+  const now = Date.now();
+  if (now - last > 300) ready = true; // wait for the previous scroll to stop
+  last = now;
+  if (ready && Math.abs(e.deltaY) > 20 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) go(Math.sign(e.deltaY));
+}, { passive: true });
+addEventListener("touchstart", e => startY = e.touches[0].clientY, { passive: true });
+addEventListener("touchend", e => {
+  const move = startY - e.changedTouches[0].clientY;
+  if (Math.abs(move) > 60) go(Math.sign(move));
+});
+</script>
+<script src="menu.js"></script>
+</body></html>

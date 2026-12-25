@@ -1,0 +1,9 @@
+body{margin:0;min-height:100vh;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url("images/Background.jpg") center/cover fixed #181a2e;color:#fff;font:20px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:#fff}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px 24px}
+.brand,h1{font-family:"Cormorant Garamond",serif;line-height:1.1}
+.brand{font-size:36px;text-decoration:none}
+nav{display:flex;gap:18px;font-size:24px;line-height:1}
+main{max-width:720px;margin:auto;padding:48px 24px}
+h1{font-size:56px}
+img{max-width:100%;height:auto;border-radius:14px}
